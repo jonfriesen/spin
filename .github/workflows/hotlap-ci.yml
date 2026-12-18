@@ -1,0 +1,35 @@
+name: Hotlap CI
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '14,29,44,59 * * * *'
+  repository_dispatch:
+    types: [hotlap-test]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: hotlap-2vcpu-ubuntu-2604-slim
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
