@@ -1,4 +1,5 @@
-name: Hotlap CI
+name: Vite Build
+run-name: "spin · Vite Build · #${{ github.run_number }}"
 
 on:
   pull_request:
